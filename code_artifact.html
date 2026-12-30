@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>年底盤點辛苦啦，貓貓！</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Noto Sans TC & Noto Serif TC -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
+  
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FDF8F2',
+            latte: '#F5E9DC',
+            cocoa: '#5C4334',
+            mocha: '#7A5C48',
+            amberGlow: '#E6A95C',
+            honey: '#F2C17D',
+            peach: '#F0B6A2',
+            peachLight: '#FBE5DC',
+          },
+          fontFamily: {
+            sans: ['"Noto Sans TC"', 'sans-serif'],
+            serif: ['"Noto Serif TC"', 'serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* 基礎背景與質感 */
+    body {
+      background: linear-gradient(160deg, #FDF8F2 0%, #F7EBDE 45%, #F2DFCE 100%);
+      color: #5C4334;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* 飄雪與暖金光點背景 */
+    .bokeh-container {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .snow-dot {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.75);
+      box-shadow: 0 0 8px rgba(255, 240, 210, 0.8);
+      animation: fall linear infinite;
+    }
+
+    .warm-orb {
+      position: absolute;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(242, 193, 125, 0.28) 0%, rgba(242, 193, 125, 0) 70%);
+      animation: pulseOrb ease-in-out infinite alternate;
+    }
+
+    @keyframes fall {
+      0% { transform: translateY(-10vh) translateX(0); opacity: 0; }
+      15% { opacity: 0.9; }
+      85% { opacity: 0.8; }
+      100% { transform: translateY(105vh) translateX(24px); opacity: 0; }
+    }
+
+    @keyframes pulseOrb {
+      0% { transform: scale(0.9) translateY(0); opacity: 0.4; }
+      100% { transform: scale(1.15) translateY(-15px); opacity: 0.8; }
+    }
+
+    /* 角色輕微呼吸與漂浮動畫 */
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+
+    @keyframes steamRise {
+      0% { transform: translateY(0) scaleX(1); opacity: 0; }
+      40% { opacity: 0.75; }
+      100% { transform: translateY(-18px) scaleX(1.3); opacity: 0; }
+    }
+
+    @keyframes tailWag {
+      0%, 100% { transform: rotate(-6deg); }
+      50% { transform: rotate(10deg); }
+    }
+
+    @keyframes catEarTwitch {
+      0%, 88%, 100% { transform: rotate(0deg); }
+      92% { transform: rotate(-8deg); }
+      96% { transform: rotate(4deg); }
+    }
+
+    @keyframes patHand {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(6px) rotate(-6deg); }
+    }
+
+    .animate-float { animation: gentleFloat 3.6s ease-in-out infinite; }
+    .steam-1 { animation: steamRise 2.4s ease-out infinite; }
+    .steam-2 { animation: steamRise 2.4s ease-out 0.8s infinite; }
+    .steam-3 { animation: steamRise 2.4s ease-out 1.6s infinite; }
+    .dog-tail { transform-origin: 42px 118px; animation: tailWag 1.2s ease-in-out infinite; }
+    .cat-ear { transform-origin: 185px 72px; animation: catEarTwitch 4.5s ease-in-out infinite; }
+    .patting-paw { transform-origin: 95px 75px; animation: patHand 1.4s ease-in-out infinite; }
+
+    /* 卡片與彈窗轉場 */
+    .screen-transition {
+      transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1), transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .modal-backdrop {
+      transition: opacity 0.3s ease;
+    }
+
+    .modal-card {
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.3s ease;
+    }
+
+    /* 票券鋸齒邊緣視覺 */
+    .ticket-dashed {
+      background-image: linear-gradient(to right, #D8BFA8 50%, rgba(255,255,255,0) 0%);
+      background-position: bottom;
+      background-size: 12px 2px;
+      background-repeat: repeat-x;
+    }
+
+    /* 點擊飄出愛心/肉球粒子 */
+    .floating-particle {
+      position: fixed;
+      pointer-events: none;
+      z-index: 999;
+      font-size: 1.4rem;
+      animation: particleUp 1.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes particleUp {
+      0% { transform: translate(-50%, -50%) scale(0.6); opacity: 1; }
+      100% { transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.25); opacity: 0; }
+    }
+
+    /* Toast 提示 */
+    .toast-msg {
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col items-center justify-center relative px-4 py-8 selection:bg-peachLight selection:text-cocoa">
+
+  <!-- 背景飄雪與暖黃光暈 -->
+  <div class="bokeh-container" id="bokehContainer" aria-hidden="true"></div>
+
+  <!-- 主容器 -->
+  <main class="relative z-10 w-full max-w-md mx-auto">
+
+    <!-- ================= 畫面 1：歡迎封面 (Landing Screen) ================= -->
+    <section id="welcomeScreen" class="screen-transition bg-white/80 backdrop-blur-md rounded-[2rem] p-7 sm:p-8 shadow-[0_20px_50px_-15px_rgba(92,67,52,0.12)] border border-white text-center">
+      <!-- 頂部小標籤 -->
+      <div class="inline-flex items-center gap-1.5 bg-peachLight/80 text-mocha text-xs font-medium px-3.5 py-1.5 rounded-full mb-5">
+        <span>✨</span>
+        <span>2026 跨年限定 · 無壓力小站</span>
+      </div>
+
+      <!-- 可愛狗貓插圖 SVG：狗狗遞熱飲給圍著圍巾的睏睏貓貓 -->
+      <div class="w-full max-w-[280px] mx-auto mb-5 animate-float">
+        <svg viewBox="0 0 280 185" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-auto drop-shadow-sm">
+          <!-- 暖色地毯底座 -->
+          <ellipse cx="140" cy="160" rx="115" ry="18" fill="#F2DFCE"/>
+          
+          <!-- 熱飲冒出的熱氣 -->
+          <path class="steam-1" d="M135 88 C132 82, 138 78, 135 72" stroke="#D9A88F" stroke-width="2.5" stroke-linecap="round"/>
+          <path class="steam-2" d="M143 85 C140 79, 146 75, 143 69" stroke="#E6A95C" stroke-width="2.5" stroke-linecap="round"/>
+          <path class="steam-3" d="M150 89 C148 83, 153 79, 150 74" stroke="#D9A88F" stroke-width="2.5" stroke-linecap="round"/>
+
+          <!-- 狗狗 (左邊，暖焦糖色) -->
+          <g>
+            <!-- 搖尾巴 -->
+            <path class="dog-tail" d="M44 125 C28 118, 22 102, 30 96 C36 92, 44 106, 48 120" fill="#D99B66"/>
+            <!-- 身體 -->
+            <path d="M48 152 C44 122, 54 96, 82 96 C108 96, 118 120, 114 152 Z" fill="#E3AB75"/>
+            <!-- 肚子白毛 -->
+            <ellipse cx="86" cy="132" rx="18" ry="20" fill="#FDF3E7"/>
+            <!-- 左耳 (垂耳) -->
+            <path d="M56 68 C42 74, 36 96, 46 104 C54 108, 62 92, 62 78" fill="#B87A4B"/>
+            <!-- 頭 -->
+            <ellipse cx="82" cy="76" rx="31" ry="28" fill="#E3AB75"/>
+            <!-- 右耳 (垂耳) -->
+            <path d="M108 68 C122 74, 126 94, 118 102 C110 108, 102 92, 102 78" fill="#B87A4B"/>
+            <!-- 臉部浅色 -->
+            <ellipse cx="86" cy="83" rx="20" ry="15" fill="#FDF3E7"/>
+            <!-- 眼睛 (笑眼) -->
+            <path d="M70 74 Q74 69 78 74" stroke="#5C4334" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+            <path d="M90 74 Q94 69 98 74" stroke="#5C4334" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+            <!-- 腮紅 -->
+            <ellipse cx="66" cy="82" rx="5" ry="3" fill="#F2AFA0" opacity="0.7"/>
+            <ellipse cx="102" cy="82" rx="5" ry="3" fill="#F2AFA0" opacity="0.7"/>
+            <!-- 鼻子與嘴巴 -->
+            <ellipse cx="85" cy="80" rx="4.5" ry="3.2" fill="#5C4334"/>
+            <path d="M80 86 Q85 90 90 86" stroke="#5C4334" stroke-width="2" stroke-linecap="round" fill="none"/>
+            <!-- 紅褐色小領巾 -->
+            <path d="M58 98 Q82 108 106 98 L104 106 Q82 115 60 106 Z" fill="#D97D64"/>
+            <!-- 雙手捧著熱可可杯 -->
+            <ellipse cx="118" cy="116" rx="10" ry="7" fill="#E3AB75"/>
+          </g>
+
+          <!-- 中間的熱可可馬克杯 -->
+          <g transform="translate(124, 96)">
+            <!-- 把手 -->
+            <path d="M26 10 C34 10, 34 22, 26 22" stroke="#F2C17D" stroke-width="4" stroke-linecap="round" fill="none"/>
+            <!-- 杯身 -->
+            <rect x="2" y="4" width="26" height="24" rx="7" fill="#FFFDF9" stroke="#F2C17D" stroke-width="2.5"/>
+            <!-- 杯身小愛心 -->
+            <path d="M15 20 C15 20 10 16.5 10 13.5 C10 11.8 11.3 10.5 13 10.5 C14 10.5 14.8 11.1 15 11.7 C15.2 11.1 16 10.5 17 10.5 C18.7 10.5 20 11.8 20 13.5 C20 16.5 15 20 15 20 Z" fill="#E88D72"/>
+            <!-- 杯口咖啡 -->
+            <ellipse cx="15" cy="5" rx="11" ry="3" fill="#7A5C48"/>
+          </g>
+
+          <!-- 貓貓 (右邊，奶油灰白/奶茶色，圍著圍巾有點睏) -->
+          <g>
+            <!-- 貓尾巴 -->
+            <path d="M226 146 C244 146, 250 130, 240 124 C234 120, 228 134, 222 142" stroke="#C7B6A8" stroke-width="10" stroke-linecap="round" fill="none"/>
+            <!-- 身體 -->
+            <path d="M166 154 C162 124, 174 98, 200 98 C226 98, 236 122, 230 154 Z" fill="#F2EAE1"/>
+            <!-- 貓耳 (左) -->
+            <path d="M174 74 L168 48 L192 64 Z" fill="#F2EAE1"/>
+            <path d="M175 70 L172 55 L186 64 Z" fill="#F0B6A2"/>
+            <!-- 貓耳 (右，會輕微抖一下) -->
+            <g class="cat-ear">
+              <path d="M206 64 L228 48 L224 76 Z" fill="#F2EAE1"/>
+              <path d="M209 64 L223 55 L220 71 Z" fill="#F0B6A2"/>
+            </g>
+            <!-- 貓頭 -->
+            <ellipse cx="198" cy="82" rx="30" ry="25" fill="#F2EAE1"/>
+            <!-- 額頭小虎斑 -->
+            <path d="M192 60 L194 67 M198 59 L198 67 M204 60 L202 67" stroke="#C7B6A8" stroke-width="2.5" stroke-linecap="round"/>
+            <!-- 眼睛 (舒服閉眼/有點睏) -->
+            <path d="M180 82 Q185 87 190 82" stroke="#5C4334" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+            <path d="M204 82 Q209 87 214 82" stroke="#5C4334" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+            <!-- 腮紅 -->
+            <ellipse cx="176" cy="89" rx="5.5" ry="3.2" fill="#F2AFA0" opacity="0.75"/>
+            <ellipse cx="218" cy="89" rx="5.5" ry="3.2" fill="#F2AFA0" opacity="0.75"/>
+            <!-- 貓嘴 -->
+            <path d="M193 88 Q197 92 199 88 Q201 92 205 88" stroke="#5C4334" stroke-width="2" stroke-linecap="round" fill="none"/>
+            <!-- 溫暖的針織圍巾 (莫蘭迪暖橘/蜜桃色) -->
+            <path d="M170 100 Q198 112 226 100 L228 113 Q198 124 168 113 Z" fill="#E89B82"/>
+            <path d="M204 110 L214 134 L225 130 L216 106 Z" fill="#DF8C71"/>
+            <!-- 貓貓小手手縮在圍巾裡 -->
+            <ellipse cx="172" cy="122" rx="9" ry="7" fill="#FFFDF9" stroke="#E2D5C8" stroke-width="1.5"/>
+          </g>
+        </svg>
+      </div>
+
+      <!-- 標題與暖心文案 -->
+      <h1 class="font-serif text-xl sm:text-2xl font-bold text-cocoa tracking-wide mb-3 leading-snug">
+        給我家天下第一的師父景煙大人<br>aka傲嬌小貓咪！
+      </h1>
+      <p class="text-[0.9rem] sm:text-[0.95rem] leading-relaxed text-mocha mb-7 px-1">
+        聽說最近有隻貓，忙著學校年底盤點，<br>
+        忙到差點忘記自己也是需要吃飯、休息的生物。<br>
+        所以某隻狗狗決定偷偷啟動冬天補給計畫。<br>
+        這裡準備了三個小任務，請自由探索。<br>
+        <span class="font-medium text-cocoa underline decoration-honey decoration-2 underline-offset-4">沒有考試、沒有副本王，也沒有強制解任務！</span>
+      </p>
+
+      <!-- 主按鈕 -->
+      <button onclick="goToMenu()" class="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-[#E6A95C] to-[#DF9A52] text-white font-bold text-[1.02rem] shadow-[0_10px_25px_-8px_rgba(223,154,82,0.65)] hover:brightness-105 active:scale-[0.98] transition-all flex items-center justify-center gap-2 cursor-pointer">
+        <span>點開看看狗狗準備了什麼</span>
+        <span class="text-lg">→</span>
+      </button>
+    </section>
+
+
+    <!-- ================= 畫面 2：互動選擇選單 (Menu Screen) ================= -->
+    <section id="menuScreen" class="screen-transition hidden opacity-0 translate-y-4">
+      <!-- 頂部引導 -->
+      <div class="text-center mb-6 px-2">
+        <div class="inline-flex items-center gap-1.5 bg-white/75 text-mocha text-xs font-medium px-3 py-1 rounded-full mb-3 shadow-sm">
+          <span>🐾</span>
+          <span>逆徒的秘密補給袋</span>
+        </div>
+        <h2 class="font-serif text-xl sm:text-2xl font-bold text-cocoa mb-2">
+          選一個妳現在最需要的跨年補給吧
+        </h2>
+        <p class="text-xs sm:text-sm text-mocha/85">
+          （其實可以全部偷看沒關係 🐾）
+        </p>
+      </div>
+
+      <!-- 3 個互動卡片選項 -->
+      <div class="space-y-4">
+
+        <!-- 選項 1：暖胃不人擠人補給 (熊貓即享券) -->
+        <button onclick="openModal('foodModal', 1)" id="card-1" class="w-full text-left bg-white/85 backdrop-blur-md rounded-[1.6rem] p-5 shadow-[0_12px_30px_-10px_rgba(92,67,52,0.1)] border border-white hover:border-honey/60 hover:-translate-y-0.5 active:scale-[0.98] transition-all flex items-center gap-4 group cursor-pointer relative overflow-hidden">
+          <div class="w-14 h-14 shrink-0 rounded-2xl bg-[#FFF1E6] flex items-center justify-center text-3xl group-hover:scale-105 transition-transform">
+            🥣
+          </div>
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <h3 class="font-bold text-[1.05rem] text-cocoa truncate">暖胃不人擠人補給</h3>
+              <span id="badge-1" class="text-[0.7rem] font-medium px-2 py-0.5 rounded-full bg-peachLight text-[#C66B53] shrink-0">🎁 待領取</span>
+            </div>
+            <p class="text-xs sm:text-sm text-mocha/85 leading-snug">
+              熱呼呼的燒仙草或好料，通通交給熊貓外送～
+            </p>
+          </div>
+        </button>
+
+        <!-- 選項 2：今年真的辛苦了 (暖心留言 + 拍拍互動) -->
+        <button onclick="openModal('warmModal', 2)" id="card-2" class="w-full text-left bg-white/85 backdrop-blur-md rounded-[1.6rem] p-5 shadow-[0_12px_30px_-10px_rgba(92,67,52,0.1)] border border-white hover:border-peach/70 hover:-translate-y-0.5 active:scale-[0.98] transition-all flex items-center gap-4 group cursor-pointer relative overflow-hidden">
+          <div class="w-14 h-14 shrink-0 rounded-2xl bg-[#FCEAE4] flex items-center justify-center text-3xl group-hover:scale-105 transition-transform">
+            🧣
+          </div>
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <h3 class="font-bold text-[1.05rem] text-cocoa truncate">今年真的辛苦了</h3>
+              <span id="badge-2" class="text-[0.7rem] font-medium px-2 py-0.5 rounded-full bg-latte text-mocha shrink-0">小紙條</span>
+            </div>
+            <p class="text-xs sm:text-sm text-mocha/85 leading-snug">
+              給剛剛忙完年底盤點的妳，一個隔空充電
+            </p>
+          </div>
+        </button>
+
+        <!-- 選項 3：專屬攝影師兌換券 -->
+        <button onclick="openModal('photoModal', 3)" id="card-3" class="w-full text-left bg-white/85 backdrop-blur-md rounded-[1.6rem] p-5 shadow-[0_12px_30px_-10px_rgba(92,67,52,0.1)] border border-white hover:border-amberGlow/70 hover:-translate-y-0.5 active:scale-[0.98] transition-all flex items-center gap-4 group cursor-pointer relative overflow-hidden">
+          <div class="w-14 h-14 shrink-0 rounded-2xl bg-[#F4ECE1] flex items-center justify-center text-3xl group-hover:scale-105 transition-transform">
+            📷
+          </div>
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <h3 class="font-bold text-[1.05rem] text-cocoa truncate">專屬攝影師兌換券</h3>
+              <span id="badge-3" class="text-[0.7rem] font-medium px-2 py-0.5 rounded-full bg-latte text-mocha shrink-0">無期限</span>
+            </div>
+            <p class="text-xs sm:text-sm text-mocha/85 leading-snug">
+              隨時有效，負責紀錄美照與幫忙提東西的小跟班
+            </p>
+          </div>
+        </button>
+
+      </div>
+
+      <!-- 底部零壓力聲明 -->
+      <footer class="mt-8 text-center">
+        <p class="text-xs sm:text-[0.82rem] text-mocha/80 leading-relaxed bg-white/50 inline-block px-4 py-2 rounded-full backdrop-blur-sm">
+          看完就可以關掉啦 ✨ 新年快樂！
+        </p>
+      </footer>
+    </section>
+
+  </main>
+
+
+  <!-- ================= 彈窗 1：暖胃不人擠人補給 (Foodpanda 即享券) ================= -->
+  <div id="foodModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-backdrop bg-[#3D2B1F]/45 backdrop-blur-sm opacity-0" onclick="backdropClose(event, 'foodModal')">
+    <div class="modal-card bg-[#FFFDF9] w-full max-w-sm rounded-[2rem] p-6 shadow-2xl border border-latte transform scale-95 opacity-0 relative max-h-[90vh] overflow-y-auto">
+      <button onclick="closeModal('foodModal')" aria-label="關閉" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-latte/70 hover:bg-latte text-cocoa flex items-center justify-center text-lg transition cursor-pointer">
+        ✕
+      </button>
+
+      <div class="text-center mb-4 mt-1">
+        <div class="text-3xl mb-1.5">🎁🥣</div>
+        <h3 class="font-serif text-xl font-bold text-cocoa">暖胃不人擠人補給</h3>
+        <p class="text-xs text-mocha/80 mt-1">點一下按鈕就能複製序號去叫外送囉～</p>
+      </div>
+
+      <!-- Foodpanda 即享券票券設計：美食補給券 & 甜點補給券 -->
+      <div class="space-y-3.5 mb-4">
+        <!-- 美食補給券 -->
+        <div class="rounded-2xl border-2 border-[#E6B8A2] bg-gradient-to-b from-[#FFF7F0] to-[#FFFFFF] overflow-hidden shadow-sm">
+          <div class="bg-[#D70F64]/90 text-white px-4 py-2 flex items-center justify-between">
+            <span class="font-bold text-sm tracking-wide">foodpanda 即享券</span>
+            <span class="text-[0.72rem] bg-white/25 px-2 py-0.5 rounded-full font-medium">美食補給券</span>
+          </div>
+          <div class="p-3.5 text-center ticket-dashed">
+            <div id="voucherCode1" class="font-mono font-bold text-base sm:text-lg tracking-wider text-cocoa bg-cream py-2 px-3 rounded-xl border border-latte select-all">
+              psed3sp2pqp26750
+            </div>
+          </div>
+          <div class="p-2.5 bg-[#FFFDFB]">
+            <button id="copyBtn1" onclick="copyVoucherCode('voucherCode1', 'copyBtn1', 'copyBtnText1', '美食補給券')" class="w-full py-2.5 px-4 rounded-xl bg-[#FDF0E6] hover:bg-[#FCE3D2] active:scale-[0.98] text-[#B85A3A] font-bold text-sm transition-all flex items-center justify-center gap-1.5 cursor-pointer border border-[#F0D2BF]">
+              <span id="copyBtnIcon1">📋</span>
+              <span id="copyBtnText1">一鍵複製序號</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 甜點補給券 -->
+        <div class="rounded-2xl border-2 border-[#E6B8A2] bg-gradient-to-b from-[#FFF7F0] to-[#FFFFFF] overflow-hidden shadow-sm">
+          <div class="bg-[#D70F64]/90 text-white px-4 py-2 flex items-center justify-between">
+            <span class="font-bold text-sm tracking-wide">foodpanda 即享券</span>
+            <span class="text-[0.72rem] bg-white/25 px-2 py-0.5 rounded-full font-medium">甜點補給券</span>
+          </div>
+          <div class="p-3.5 text-center ticket-dashed">
+            <div id="voucherCode2" class="font-mono font-bold text-base sm:text-lg tracking-wider text-cocoa bg-cream py-2 px-3 rounded-xl border border-latte select-all">
+              psede0uytt326710
+            </div>
+          </div>
+          <div class="p-2.5 bg-[#FFFDFB]">
+            <button id="copyBtn2" onclick="copyVoucherCode('voucherCode2', 'copyBtn2', 'copyBtnText2', '甜點補給券')" class="w-full py-2.5 px-4 rounded-xl bg-[#FDF0E6] hover:bg-[#FCE3D2] active:scale-[0.98] text-[#B85A3A] font-bold text-sm transition-all flex items-center justify-center gap-1.5 cursor-pointer border border-[#F0D2BF]">
+              <span id="copyBtnIcon2">📋</span>
+              <span id="copyBtnText2">一鍵複製序號</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 零壓力小提醒 -->
+      <p class="text-xs leading-relaxed text-center text-mocha/85 bg-cream/90 py-2.5 px-3 rounded-xl">
+        希望這點小補給，能讓小貓咪在忙碌的日子裡，也有一段舒服又暖呼呼的時間。<br>
+        <span class="font-medium text-cocoa">記得好好吃飯！</span>
+      </p>
+    </div>
+  </div>
+
+
+  <!-- ================= 彈窗 2：今年真的辛苦了 (暖心留言 + 隔空拍拍) ================= -->
+  <div id="warmModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-backdrop bg-[#3D2B1F]/45 backdrop-blur-sm opacity-0" onclick="backdropClose(event, 'warmModal')">
+    <div class="modal-card bg-[#FFFDF9] w-full max-w-sm rounded-[2rem] p-6 shadow-2xl border border-latte transform scale-95 opacity-0 relative max-h-[90vh] overflow-y-auto text-center">
+      <button onclick="closeModal('warmModal')" aria-label="關閉" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-latte/70 hover:bg-latte text-cocoa flex items-center justify-center text-lg transition cursor-pointer">
+        ✕
+      </button>
+
+      <!-- 插圖：狗狗隔空摸頭拍拍睏睏貓貓 -->
+      <div class="w-44 mx-auto mb-3 mt-1">
+        <svg viewBox="0 0 180 120" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-auto">
+          <ellipse cx="90" cy="108" rx="68" ry="10" fill="#F2DFCE"/>
+          <!-- 貓貓本體 -->
+          <path d="M58 102 C56 76, 68 58, 92 58 C116 58, 128 76, 124 102 Z" fill="#F2EAE1"/>
+          <path d="M68 52 L64 32 L84 46 Z" fill="#F2EAE1"/>
+          <path d="M70 49 L68 38 L79 46 Z" fill="#F0B6A2"/>
+          <path d="M100 46 L120 32 L116 54 Z" fill="#F2EAE1"/>
+          <path d="M103 46 L115 38 L113 50 Z" fill="#F0B6A2"/>
+          <ellipse cx="92" cy="64" rx="28" ry="22" fill="#F2EAE1"/>
+          <!-- 舒服的閉眼 -->
+          <path d="M76 64 Q81 69 86 64" stroke="#5C4334" stroke-width="2.3" stroke-linecap="round" fill="none"/>
+          <path d="M98 64 Q103 69 108 64" stroke="#5C4334" stroke-width="2.3" stroke-linecap="round" fill="none"/>
+          <ellipse cx="73" cy="70" rx="5" ry="2.8" fill="#F2AFA0" opacity="0.75"/>
+          <ellipse cx="111" cy="70" rx="5" ry="2.8" fill="#F2AFA0" opacity="0.75"/>
+          <path d="M88 70 Q92 73 96 70" stroke="#5C4334" stroke-width="2" stroke-linecap="round" fill="none"/>
+          <!-- 狗狗的溫暖小手手正在摸頭 -->
+          <g class="patting-paw">
+            <path d="M148 16 C125 22, 108 32, 96 39" stroke="#E3AB75" stroke-width="14" stroke-linecap="round"/>
+            <ellipse cx="94" cy="40" rx="11" ry="8" fill="#E3AB75"/>
+            <ellipse cx="92" cy="42" rx="4" ry="2.5" fill="#FDF3E7"/>
+          </g>
+          <!-- 旁邊小愛心 -->
+          <path d="M46 44 C46 44 40 39.5 40 36 C40 34 41.6 32.5 43.5 32.5 C44.7 32.5 45.6 33.2 46 34 C46.4 33.2 47.3 32.5 48.5 32.5 C50.4 32.5 52 34 52 36 C52 39.5 46 44 46 44 Z" fill="#F09A84" opacity="0.85"/>
+        </svg>
+      </div>
+
+      <h3 class="font-serif text-xl font-bold text-cocoa mb-3">今年真的辛苦了</h3>
+
+      <p class="text-[0.93rem] leading-[1.85] text-mocha mb-6 px-1 text-left sm:text-center">
+        這一整年真的辛苦啦，特別是年底還要忙盤點。<br><br>
+        不用總是當個完美的大人，累了就躲回秘密基地好好充飽電。<br><br>
+        努力工作的同時，也要記得照顧自己，不然頭號逆徒會擔心！<br><br>
+        新年快樂，希望明年的一切都對妳溫柔一點~~
+      </p>
+
+      <!-- 隔空拍拍互動按鈕 -->
+      <button id="patBtn" onclick="givePat(event)" class="w-full py-3.5 px-5 rounded-2xl bg-gradient-to-r from-[#F0B6A2] to-[#E89B82] text-white font-bold text-[0.96rem] shadow-[0_8px_20px_-6px_rgba(232,155,130,0.7)] hover:brightness-105 active:scale-[0.96] transition-all cursor-pointer">
+        點這裡收下狗狗的隔空拍拍
+      </button>
+
+      <!-- 充電進度文字 -->
+      <p id="chargeText" class="text-xs font-medium text-[#C66B53] mt-3 min-h-[1.2rem]">
+        目前貓貓電量：<span id="chargePercent">20</span>% 🔋
+      </p>
+    </div>
+  </div>
+
+
+  <!-- ================= 彈窗 3：專屬攝影師兌換券 ================= -->
+  <div id="photoModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-backdrop bg-[#3D2B1F]/45 backdrop-blur-sm opacity-0" onclick="backdropClose(event, 'photoModal')">
+    <div class="modal-card bg-[#FFFDF9] w-full max-w-sm rounded-[2rem] p-6 shadow-2xl border border-latte transform scale-95 opacity-0 relative max-h-[90vh] overflow-y-auto">
+      <button onclick="closeModal('photoModal')" aria-label="關閉" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-latte/70 hover:bg-latte text-cocoa flex items-center justify-center text-lg transition cursor-pointer">
+        ✕
+      </button>
+
+      <!-- 復古底片票券外觀 -->
+      <div class="rounded-2xl border-2 border-dashed border-[#C7B299] bg-[#FBF6F0] p-5 text-center mt-2">
+        <div class="inline-flex items-center gap-1.5 bg-cocoa text-cream text-[0.7rem] tracking-widest uppercase px-3 py-1 rounded-full mb-3">
+          <span>FILM PASS</span>
+          <span>•</span>
+          <span>NO EXPIRY</span>
+        </div>
+
+        <div class="text-4xl mb-2">📷✨</div>
+        <h3 class="font-serif text-xl font-bold text-cocoa mb-3">專屬攝影師兌換券</h3>
+
+        <p class="text-[0.92rem] leading-[1.8] text-mocha mb-4 text-left sm:text-center">
+          隨時有效、永久不過期的專屬攝影師服務！<br><br>
+          不管是遊戲還是之後出門想拍美照、紀錄生活，還是單純想有人幫忙拿東西、順便把妳拍得超好看，這張券都能直接召喚大狗狗上線。
+        </p>
+
+        <div class="border-t border-dashed border-[#D5C2AE] pt-3 mt-3 text-left">
+          <p class="text-[0.74rem] leading-relaxed text-mocha/80">
+            - 備註：保證不拍閉眼照、不把腿拍短、完全配合小貓咪的心情與步調。
+          </p>
+        </div>
+      </div>
+
+      <button onclick="closeModal('photoModal')" class="w-full mt-5 py-3 rounded-xl bg-latte hover:bg-[#EBD9C6] text-cocoa font-medium text-sm transition cursor-pointer">
+        先收進秘密口袋 ✨
+      </button>
+    </div>
+  </div>
+
+
+  <!-- Toast 通知訊息 -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 translate-y-12 opacity-0 z-[100] bg-cocoa text-cream text-sm font-medium px-5 py-2.5 rounded-full shadow-lg pointer-events-none toast-msg flex items-center gap-2">
+    <span>✅</span>
+    <span id="toastText">已複製序號！</span>
+  </div>
+
+
+  <script>
+    // 初始化背景飄雪與暖金光暈
+    function initBackground() {
+      const container = document.getElementById('bokehContainer');
+      if (!container) return;
+
+      // 產生柔和暖黃光點 (Bokeh)
+      for (let i = 0; i < 6; i++) {
+        const orb = document.createElement('div');
+        orb.className = 'warm-orb';
+        const size = Math.random() * 140 + 100;
+        orb.style.width = `${size}px`;
+        orb.style.height = `${size}px`;
+        orb.style.left = `${Math.random() * 90}%`;
+        orb.style.top = `${Math.random() * 90}%`;
+        orb.style.animationDuration = `${Math.random() * 4 + 4}s`;
+        orb.style.animationDelay = `${Math.random() * 2}s`;
+        container.appendChild(orb);
+      }
+
+      // 產生輕盈雪花
+      for (let i = 0; i < 22; i++) {
+        const dot = document.createElement('div');
+        dot.className = 'snow-dot';
+        const size = Math.random() * 5 + 3;
+        dot.style.width = `${size}px`;
+        dot.style.height = `${size}px`;
+        dot.style.left = `${Math.random() * 100}%`;
+        dot.style.opacity = `${Math.random() * 0.6 + 0.3}`;
+        dot.style.animationDuration = `${Math.random() * 7 + 7}s`;
+        dot.style.animationDelay = `${Math.random() * 8}s`;
+        container.appendChild(dot);
+      }
+    }
+
+    // 畫面切換：封面 -> 補給選單
+    function goToMenu() {
+      const welcome = document.getElementById('welcomeScreen');
+      const menu = document.getElementById('menuScreen');
+
+      welcome.classList.add('opacity-0', '-translate-y-4');
+      setTimeout(() => {
+        welcome.classList.add('hidden');
+        menu.classList.remove('hidden');
+        // 強制重繪後觸發淡入
+        requestAnimationFrame(() => {
+          menu.classList.remove('opacity-0', 'translate-y-4');
+        });
+      }, 380);
+    }
+
+    // 記錄已開啟過的卡片
+    const openedCards = new Set();
+
+    // 開啟彈窗
+    function openModal(modalId, cardIndex) {
+      const modal = document.getElementById(modalId);
+      const card = modal.querySelector('.modal-card');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+
+      requestAnimationFrame(() => {
+        modal.classList.remove('opacity-0');
+        card.classList.remove('scale-95', 'opacity-0');
+        card.classList.add('scale-100', 'opacity-100');
+      });
+
+      // 更新小標籤狀態為「已打開 ✨」
+      if (!openedCards.has(cardIndex)) {
+        openedCards.add(cardIndex);
+        const badge = document.getElementById(`badge-${cardIndex}`);
+        if (badge) {
+          badge.textContent = cardIndex === 1 ? '已打開 ✨' : '已查看 ✓';
+          badge.className = 'text-[0.7rem] font-medium px-2 py-0.5 rounded-full bg-[#E8F0E8] text-[#5B7A5B] shrink-0';
+        }
+      }
+    }
+    // 一鍵複製熊貓序號（優先使用 clipboard API，並附帶 execCommand fallback 確保手機與內嵌預覽環境都能正常運作）
+    function copyVoucherCode(elementId, btnId, btnTextId, label) {
+      const codeEl = document.getElementById(elementId);
+      const codeText = codeEl.textContent.trim();
+      const btn = document.getElementById(btnId);
+      const btnText = document.getElementById(btnTextId);
+
+      const handleSuccess = () => {
+        const originalText = '一鍵複製序號';
+        btnText.textContent = '已複製 ✓';
+        btn.classList.remove('bg-[#FDF0E6]', 'hover:bg-[#FCE3D2]', 'text-[#B85A3A]', 'border-[#F0D2BF]');
+        btn.classList.add('bg-[#E8F0E8]', 'text-[#4B6B4B]', 'border-[#C7DBC7]');
+        showToast(`已複製${label}，記得好好吃飯 🥣`);
+
+        setTimeout(() => {
+          btnText.textContent = originalText;
+          btn.classList.remove('bg-[#E8F0E8]', 'text-[#4B6B4B]', 'border-[#C7DBC7]');
+          btn.classList.add('bg-[#FDF0E6]', 'hover:bg-[#FCE3D2]', 'text-[#B85A3A]', 'border-[#F0D2BF]');
+        }, 2200);
+      };
+
+      const fallbackCopy = () => {
+        try {
+          const tempInput = document.createElement('textarea');
+          tempInput.value = codeText;
+          tempInput.style.position = 'fixed';
+          tempInput.style.opacity = '0';
+          document.body.appendChild(tempInput);
+          tempInput.focus();
+          tempInput.select();
+          const success = document.execCommand('copy');
+          document.body.removeChild(tempInput);
+          if (success) {
+            handleSuccess();
+          } else {
+            showToast('長按序號也可以複製喔！');
+          }
+        } catch (err) {
+          showToast('長按序號也可以複製喔！');
+        }
+      };
+
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(codeText).then(handleSuccess).catch(fallbackCopy);
+      } else {
+        fallbackCopy();
+      }
+    }
+
+    // 顯示 Toast 通知
+    let toastTimer;
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      const toastText = document.getElementById('toastText');
+      toastText.textContent = message;
+      toast.classList.remove('translate-y-12', 'opacity-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('translate-y-12', 'opacity-0');
+      }, 2600);
+    }
+
+    // 隔空拍拍互動與粒子特效
+    let charge = 20;
+    function givePat(event) {
+      // 產生飄出愛心 / 肉球 / 星星
+      const emojis = ['🐾', '🧡', '✨', '💛', '🥰'];
+      const btnRect = event.currentTarget.getBoundingClientRect();
+      const originX = btnRect.left + btnRect.width / 2;
+      const originY = btnRect.top + btnRect.height / 2;
+
+      for (let i = 0; i < 8; i++) {
+        const p = document.createElement('span');
+        p.className = 'floating-particle';
+        p.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+        p.style.left = `${originX + (Math.random() - 0.5) * 60}px`;
+        p.style.top = `${originY}px`;
+        p.style.setProperty('--dx', `${(Math.random() - 0.5) * 140}px`);
+        p.style.setProperty('--dy', `${-(Math.random() * 110 + 60)}px`);
+        document.body.appendChild(p);
+        setTimeout(() => p.remove(), 1300);
+      }
+
+      // 增加充電百分比
+      const chargeEl = document.getElementById('chargePercent');
+      const chargeText = document.getElementById('chargeText');
+      if (charge < 100) {
+        charge = Math.min(100, charge + 10);
+        chargeEl.textContent = charge;
+        showToast('已充電 +10%！');
+      } else {
+        chargeText.innerHTML = '貓貓已經充飽電囉 100%！安心去跨年吧 ✨';
+        showToast('電量滿格！狗狗永遠都在 🐾');
+      }
+    }
+
+    // 啟動背景動畫
+    window.addEventListener('DOMContentLoaded', initBackground);
+  </script>
+</body>
+</html>
